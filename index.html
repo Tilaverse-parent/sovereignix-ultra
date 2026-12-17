@@ -299,6 +299,9 @@ code{font-family:var(--fm);font-size:11.5px;color:var(--teal)}
 .rm{font-family:var(--fm);font-size:11px;color:var(--text2);margin-top:10px;line-height:1.8}
 .cc{position:relative;height:320px;background:var(--card);border:1px solid var(--border);
   border-radius:var(--rl);padding:20px;margin:18px 0}
+.chart-fallback{height:100%;display:flex;align-items:center;justify-content:center;color:var(--text2);font:11px var(--fm)}
+.chart-fallback svg{width:100%;height:100%;overflow:visible}
+.chart-fallback text{fill:var(--text2);font:10px var(--fm)}
 .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;
   background:var(--border);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin:16px 0}
 .fmm{background:var(--card);padding:18px;text-align:center;transition:.2s}
@@ -421,7 +424,7 @@ svg{height:auto}
   .logo-wrap{margin-right:auto}
   .nav-scroll{order:3;flex-basis:100%;width:100%;padding:2px 0 4px}
   .hdr-right{margin-left:0}
-  .guide-sidebar{width:190px}
+  .guide-sidebar{width:190px;top:92px;height:calc(100vh - 92px)}
   .guide-main{padding:32px 24px 90px}
   .page{padding-top:30px}
 }
@@ -690,7 +693,7 @@ svg{height:auto}
   <p>The architecture processes <strong style="color:var(--teal)">10B+ health events per day</strong> with AI inference at &lt;100ms hot path latency. Federated learning runs across <strong style="color:var(--purple)">10,000+ hospital nodes</strong> without a single byte of raw patient data crossing institutional or national boundaries.</p>
 </div>
 
-<div class="lc open" onclick="toggleL(this)">
+<div class="lc open" role="button" tabindex="0" aria-expanded="true" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--teal-d);color:var(--teal)">L1</div>
     <div class="lmeta">
@@ -744,7 +747,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--blue-d);color:var(--blue)">L2</div>
     <div class="lmeta">
@@ -798,7 +801,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--purple-d);color:var(--purple)">L3</div>
     <div class="lmeta">
@@ -852,7 +855,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--amber-d);color:var(--amber)">L4</div>
     <div class="lmeta">
@@ -906,7 +909,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--green-d);color:var(--green)">L5</div>
     <div class="lmeta">
@@ -960,7 +963,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--pink-d);color:var(--pink)">L6</div>
     <div class="lmeta">
@@ -1014,7 +1017,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--red-d);color:var(--red)">L7</div>
     <div class="lmeta">
@@ -2133,80 +2136,96 @@ svg{height:auto}
 </div>
 </div>
 
-<!-- ── DIAGRAM 3: ZERO-TRUST SECURITY ─────────────────────────────────── -->
+<!-- ── DIAGRAM 3: ZERO-TRUST SECURITY ARCHITECTURE ─────────────────────── -->
 <div class="dw">
-<div class="dw-hdr"><h4>Diagram 03</h4><h2>Zero-Trust Security Architecture — Six Defence Layers</h2></div>
-<div class="dt">BEYOND-CORP MODEL · mTLS + SPIFFE/SPIRE · OPA POLICY-AS-CODE · DENY-ALL DEFAULT · POST-QUANTUM CRYPTO</div>
-<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:980px;display:block;margin:0 auto">
+<div class="dw-hdr"><h4>Diagram 03</h4><h2>Zero-Trust Security Architecture — Six-Layer Defence Model</h2></div>
+<div class="dt">CONTINUOUS IDENTITY VERIFICATION · mTLS · SPIFFE/SPIRE · OPA · POST-QUANTUM CRYPTO · NATIONAL CYBER SOC</div>
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;display:block;margin:0 auto">
+<!-- Defence layers are numbered outermost to innermost. -->
+<ellipse cx="450" cy="310" rx="420" ry="290" fill="rgba(255,90,90,0.04)" stroke="#ff5a5a" stroke-width="1" stroke-opacity=".35"/>
+<text x="450" y="36" text-anchor="middle" font-size="9" fill="#ff5a5a" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">LAYER 1 — NATIONAL PERIMETER · WAF · DDoS · BGP Blackholing · National Cyber SOC 24/7</text>
 
-<!-- Six concentric rings (outermost to innermost) -->
-<!-- Ring 6 — Physical & Network Perimeter -->
-<ellipse cx="490" cy="280" rx="460" ry="250" fill="rgba(255,90,90,0.04)" stroke="#ff5a5a" stroke-width="1.5" stroke-opacity=".3"/>
-<text x="490" y="42" text-anchor="middle" font-size="9" fill="rgba(255,90,90,0.55)" font-family="IBM Plex Mono,monospace" font-weight="700">LAYER 6 · PHYSICAL &amp; NETWORK PERIMETER</text>
-<text x="490" y="56" text-anchor="middle" font-size="8" fill="rgba(255,90,90,0.35)" font-family="IBM Plex Mono,monospace">GovCloud sovereign boundary · DDoS scrubbing · BGP filtering · National CERT</text>
+<ellipse cx="450" cy="310" rx="360" ry="248" fill="rgba(245,166,35,0.04)" stroke="#f5a623" stroke-width="1" stroke-opacity=".35"/>
+<text x="450" y="82" text-anchor="middle" font-size="9" fill="#f5a623" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">LAYER 2 — NETWORK ISOLATION · Private VPC · Deny-All Security Groups · PrivateLink · No Public IPs</text>
 
-<!-- Ring 5 — Network Security -->
-<ellipse cx="490" cy="280" rx="388" ry="210" fill="rgba(245,166,35,0.04)" stroke="#f5a623" stroke-width="1.5" stroke-opacity=".32"/>
-<text x="128" y="192" text-anchor="middle" font-size="8.5" fill="rgba(245,166,35,0.6)" font-family="IBM Plex Mono,monospace" transform="rotate(-28,128,192)">WAF · LAYER 5 · Calico CNI</text>
+<ellipse cx="450" cy="310" rx="296" ry="205" fill="rgba(155,111,255,0.04)" stroke="#9b6fff" stroke-width="1.2" stroke-opacity=".4"/>
+<text x="450" y="128" text-anchor="middle" font-size="9" fill="#9b6fff" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">LAYER 3 — WORKLOAD IDENTITY · SPIFFE/SPIRE X.509 SVIDs · mTLS All Services · Istio Mesh</text>
 
-<!-- Ring 4 — Identity & Access -->
-<ellipse cx="490" cy="280" rx="316" ry="172" fill="rgba(79,163,255,0.04)" stroke="#4fa3ff" stroke-width="1.5" stroke-opacity=".34"/>
-<text x="845" y="195" text-anchor="middle" font-size="8.5" fill="rgba(79,163,255,0.6)" font-family="IBM Plex Mono,monospace" transform="rotate(28,845,195)">LAYER 4 · SPIFFE/SPIRE · OIDC</text>
+<ellipse cx="450" cy="310" rx="230" ry="162" fill="rgba(79,163,255,0.05)" stroke="#4fa3ff" stroke-width="1.2" stroke-opacity=".45"/>
+<text x="450" y="172" text-anchor="middle" font-size="9" fill="#4fa3ff" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">LAYER 4 — API AUTHORIZATION · OPA Policy-as-Code · RBAC · JWT · SMART on FHIR</text>
 
-<!-- Ring 3 — Service Mesh -->
-<ellipse cx="490" cy="280" rx="246" ry="136" fill="rgba(155,111,255,0.05)" stroke="#9b6fff" stroke-width="1.5" stroke-opacity=".4"/>
-<text x="490" y="156" text-anchor="middle" font-size="8.5" fill="rgba(155,111,255,0.65)" font-family="IBM Plex Mono,monospace">LAYER 3 · Istio mTLS Service Mesh · All traffic mutually authenticated</text>
+<ellipse cx="450" cy="310" rx="164" ry="118" fill="rgba(0,229,195,0.06)" stroke="#00e5c3" stroke-width="1.5" stroke-opacity=".5"/>
+<text x="450" y="214" text-anchor="middle" font-size="9" fill="#00e5c3" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">LAYER 5 — DATA ENCRYPTION · BYOK/HYOK · CKKS HE · PQC FIPS 203/204</text>
 
-<!-- Ring 2 — API & Application -->
-<ellipse cx="490" cy="280" rx="178" ry="98" fill="rgba(34,211,140,0.05)" stroke="#22d38c" stroke-width="1.5" stroke-opacity=".4"/>
-<text x="490" y="193" text-anchor="middle" font-size="8.5" fill="rgba(34,211,140,0.65)" font-family="IBM Plex Mono,monospace">LAYER 2 · OPA Policy-as-Code · SMART on FHIR OAuth 2.0</text>
+<!-- Layer 6: innermost protected data core -->
+<ellipse cx="450" cy="310" rx="96" ry="68" fill="rgba(0,229,195,0.15)" stroke="#00e5c3" stroke-width="2" stroke-opacity=".7"/>
+<text x="450" y="297" text-anchor="middle" font-size="11" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 6</text>
+<text x="450" y="312" text-anchor="middle" font-size="9.5" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">SOVEREIGN</text>
+<text x="450" y="326" text-anchor="middle" font-size="9" fill="#b8cce4" font-family="IBM Plex Mono,monospace">PATIENT DATA</text>
+<text x="450" y="340" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">National HSM Keys</text>
 
-<!-- Ring 1 — Data (innermost) -->
-<ellipse cx="490" cy="280" rx="108" ry="60" fill="rgba(0,229,195,0.12)" stroke="#00e5c3" stroke-width="2" stroke-opacity=".7"/>
-<text x="490" y="267" text-anchor="middle" font-size="9" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 1</text>
-<text x="490" y="281" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">DATA CORE</text>
-<text x="490" y="295" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">AES-256 · PQC · BYOK HSM</text>
+<!-- Callouts are keyed to the exact layer labels shown on the rings. -->
+<!-- Left callouts -->
+<rect x="12" y="110" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(255,90,90,.3)" stroke-width="1"/>
+<line x1="168" y1="146" x2="234" y2="280" stroke="rgba(255,90,90,.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="90" y="130" text-anchor="middle" font-size="8.5" fill="#ff5a5a" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 1 · NATIONAL PERIMETER</text>
+<text x="90" y="146" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AWS Shield Advanced</text>
+<text x="90" y="160" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AWS WAF · CloudFront</text>
+<text x="90" y="174" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">GuardDuty · Security Hub</text>
 
-<!-- Annotations at cardinal positions -->
-<rect x="12" y="258" width="126" height="44" rx="6" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.25)" stroke-width="1"/>
-<text x="75" y="275" text-anchor="middle" font-size="8.5" fill="#f5a623" font-family="IBM Plex Mono,monospace">WAF + DDoS</text>
-<text x="75" y="288" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">AWS Shield / Cloudflare</text>
-<text x="75" y="300" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">rate limiting · geo-block</text>
+<rect x="12" y="220" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
+<line x1="168" y1="256" x2="220" y2="300" stroke="rgba(245,166,35,.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="90" y="240" text-anchor="middle" font-size="8.5" fill="#f5a623" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 2 · NETWORK ISOLATION</text>
+<text x="90" y="256" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">VPC + Private subnets</text>
+<text x="90" y="270" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Calico CNI deny-all</text>
+<text x="90" y="284" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">VPN/PrivateLink only</text>
 
-<rect x="842" y="258" width="126" height="44" rx="6" fill="rgba(79,163,255,0.1)" stroke="rgba(79,163,255,.25)" stroke-width="1"/>
-<text x="905" y="275" text-anchor="middle" font-size="8.5" fill="#4fa3ff" font-family="IBM Plex Mono,monospace">SPIFFE/SPIRE</text>
-<text x="905" y="288" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">X.509 SVID per workload</text>
-<text x="905" y="300" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Rotated every 24h</text>
+<rect x="12" y="330" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(155,111,255,.3)" stroke-width="1"/>
+<line x1="168" y1="366" x2="224" y2="340" stroke="rgba(155,111,255,.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="90" y="350" text-anchor="middle" font-size="8.5" fill="#9b6fff" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 3 · WORKLOAD IDENTITY</text>
+<text x="90" y="366" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">SPIFFE/SPIRE SVIDs</text>
+<text x="90" y="380" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Istio mTLS service mesh</text>
+<text x="90" y="394" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Certificate rotation: 24hr</text>
 
-<rect x="350" y="440" width="280" height="44" rx="6" fill="rgba(155,111,255,0.1)" stroke="rgba(155,111,255,.25)" stroke-width="1"/>
-<text x="490" y="457" text-anchor="middle" font-size="8.5" fill="#9b6fff" font-family="IBM Plex Mono,monospace">OPA RBAC POLICY-AS-CODE</text>
-<text x="490" y="470" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Every API call authorised · Policies in Git · Ethics board review quarterly</text>
+<!-- Right callouts -->
+<rect x="732" y="110" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(79,163,255,.3)" stroke-width="1"/>
+<line x1="732" y1="146" x2="666" y2="278" stroke="rgba(79,163,255,.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="810" y="130" text-anchor="middle" font-size="8.5" fill="#4fa3ff" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 4 · API AUTHORIZATION</text>
+<text x="810" y="146" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">OPA Rego policies</text>
+<text x="810" y="160" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">SMART on FHIR scopes</text>
+<text x="810" y="174" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Audit: every API call</text>
 
-<!-- UEBA box -->
-<rect x="12" y="428" width="180" height="52" rx="6" fill="rgba(255,90,90,0.08)" stroke="rgba(255,90,90,.22)" stroke-width="1"/>
-<text x="102" y="445" text-anchor="middle" font-size="8.5" fill="#ff5a5a" font-family="IBM Plex Mono,monospace">UEBA + SOC 24/7</text>
-<text x="102" y="458" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">ML behaviour baseline</text>
-<text x="102" y="471" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Lateral movement detect · SOAR</text>
+<rect x="732" y="220" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(0,229,195,.3)" stroke-width="1"/>
+<line x1="732" y1="256" x2="680" y2="280" stroke="rgba(0,229,195,.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="810" y="240" text-anchor="middle" font-size="8.5" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 5 · DATA ENCRYPTION</text>
+<text x="810" y="256" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AES-256-GCM at rest</text>
+<text x="810" y="270" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">PQC: Kyber + Dilithium</text>
+<text x="810" y="284" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">National HSM — BYOK</text>
 
-<!-- PQC box -->
-<rect x="788" y="428" width="180" height="52" rx="6" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,.22)" stroke-width="1"/>
-<text x="878" y="445" text-anchor="middle" font-size="8.5" fill="#00e5c3" font-family="IBM Plex Mono,monospace">POST-QUANTUM CRYPTO</text>
-<text x="878" y="458" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">CRYSTALS-Kyber FIPS 203</text>
-<text x="878" y="471" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Dilithium · FALCON · Agility</text>
+<rect x="732" y="330" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(0,229,195,.55)" stroke-width="1.5"/>
+<line x1="732" y1="366" x2="546" y2="330" stroke="rgba(0,229,195,.4)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="810" y="350" text-anchor="middle" font-size="8.5" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">LAYER 6 · SOVEREIGN DATA CORE</text>
+<text x="810" y="366" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Patient data vault</text>
+<text x="810" y="380" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">DP + HE protected</text>
+<text x="810" y="394" text-anchor="middle" font-size="8" fill="#00e5c3" font-family="IBM Plex Mono,monospace">Tilaverse access: ZERO</text>
 
-<!-- Centre labels for each ring -->
-<text x="490" y="118" text-anchor="middle" font-size="8" fill="rgba(255,90,90,0.4)" font-family="IBM Plex Mono,monospace">L6 — GovCloud Boundary · BGP · Geo-filtering</text>
-<text x="490" y="530" text-anchor="middle" font-size="9" fill="#253348" font-family="IBM Plex Mono,monospace">ZERO-TRUST PRINCIPLE: NO IMPLICIT TRUST AT ANY LAYER — EVERY REQUEST VERIFIED REGARDLESS OF NETWORK ORIGIN</text>
+<!-- UEBA/SOAR indicator -->
+<rect x="300" y="555" width="300" height="42" rx="6" fill="rgba(255,90,90,0.08)" stroke="rgba(255,90,90,.3)" stroke-width="1"/>
+<text x="450" y="572" text-anchor="middle" font-size="9" fill="#ff5a5a" font-weight="700" font-family="IBM Plex Mono,monospace">UEBA ML BASELINE · MISP THREAT INTEL · SOAR AUTO-CONTAIN</text>
+<text x="450" y="586" text-anchor="middle" font-size="8.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Nation-state grade detection · 72hr tested offline clinical continuity mode</text>
+
+<!-- Zero label top -->
+<text x="450" y="16" text-anchor="middle" font-size="10" fill="#ff5a5a" font-weight="700" letter-spacing="3" font-family="IBM Plex Mono,monospace">ZERO-TRUST SECURITY — ALL ACCESS CONTINUOUSLY VERIFIED</text>
 </svg>
 <div class="leg">
-  <div class="li2"><div class="ld" style="background:#ff5a5a"></div>Layer 6 — Physical + Network Perimeter</div>
-  <div class="li2"><div class="ld" style="background:#f5a623"></div>Layer 5 — WAF + Network Policy</div>
-  <div class="li2"><div class="ld" style="background:#4fa3ff"></div>Layer 4 — Identity (SPIFFE/SPIRE)</div>
-  <div class="li2"><div class="ld" style="background:#9b6fff"></div>Layer 3 — Service Mesh (Istio mTLS)</div>
-  <div class="li2"><div class="ld" style="background:#22d38c"></div>Layer 2 — API + OPA Authorization</div>
-  <div class="li2"><div class="ld" style="background:#00e5c3"></div>Layer 1 — Data Core (AES-256 + PQC + BYOK)</div>
+  <div class="li2"><div class="ld" style="background:#ff5a5a"></div>Layer 1 — National Perimeter</div>
+  <div class="li2"><div class="ld" style="background:#f5a623"></div>Layer 2 — Network Isolation</div>
+  <div class="li2"><div class="ld" style="background:#9b6fff"></div>Layer 3 — Workload Identity</div>
+  <div class="li2"><div class="ld" style="background:#4fa3ff"></div>Layer 4 — API Authorization</div>
+  <div class="li2"><div class="ld" style="background:#00e5c3"></div>Layer 5 — Data Encryption · Layer 6 — Sovereign Core</div>
 </div>
 </div>
+
 
 <!-- ── DIAGRAM 4: CLOUD INFRASTRUCTURE STACK ─────────────────────────── -->
 <div class="dw">
@@ -2394,523 +2413,6 @@ svg{height:auto}
 </div>
 
 </div><!-- /page -->
-</section>
-
-<!-- ── DIAGRAM 3: ZERO-TRUST SECURITY ARCHITECTURE ─────────────────────── -->
-<div class="dw">
-<div class="dw-hdr"><h4>Diagram 03</h4><h2>Zero-Trust Security Architecture — Six-Layer Defence Model</h2></div>
-<div class="dt">CONTINUOUS IDENTITY VERIFICATION · mTLS · SPIFFE/SPIRE · OPA · POST-QUANTUM CRYPTO · NATIONAL CYBER SOC</div>
-<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;display:block;margin:0 auto">
-<!-- Onion rings (outer to inner) -->
-<ellipse cx="450" cy="310" rx="420" ry="290" fill="rgba(255,90,90,0.04)" stroke="#ff5a5a" stroke-width="1" stroke-opacity=".35"/>
-<text x="450" y="36" text-anchor="middle" font-size="9" fill="#ff5a5a" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">RING 6 — NATIONAL PERIMETER · WAF · DDoS · BGP Blackholing · National Cyber SOC 24/7</text>
-
-<ellipse cx="450" cy="310" rx="360" ry="248" fill="rgba(245,166,35,0.04)" stroke="#f5a623" stroke-width="1" stroke-opacity=".35"/>
-<text x="450" y="82" text-anchor="middle" font-size="9" fill="#f5a623" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">RING 5 — NETWORK ISOLATION · Private VPC · Deny-All Security Groups · PrivateLink · No Public IPs</text>
-
-<ellipse cx="450" cy="310" rx="296" ry="205" fill="rgba(155,111,255,0.04)" stroke="#9b6fff" stroke-width="1.2" stroke-opacity=".4"/>
-<text x="450" y="128" text-anchor="middle" font-size="9" fill="#9b6fff" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">RING 4 — WORKLOAD IDENTITY · SPIFFE/SPIRE X.509 SVIDs · mTLS All Services · Istio Mesh</text>
-
-<ellipse cx="450" cy="310" rx="230" ry="162" fill="rgba(79,163,255,0.05)" stroke="#4fa3ff" stroke-width="1.2" stroke-opacity=".45"/>
-<text x="450" y="172" text-anchor="middle" font-size="9" fill="#4fa3ff" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">RING 3 — API AUTHORIZATION · OPA Policy-as-Code · RBAC · JWT · SMART on FHIR</text>
-
-<ellipse cx="450" cy="310" rx="164" ry="118" fill="rgba(0,229,195,0.06)" stroke="#00e5c3" stroke-width="1.5" stroke-opacity=".5"/>
-<text x="450" y="214" text-anchor="middle" font-size="9" fill="#00e5c3" font-weight="600" letter-spacing="2" font-family="IBM Plex Mono,monospace">RING 2 — DATA ENCRYPTION · BYOK/HYOK · CKKS HE · PQC FIPS 203/204</text>
-
-<!-- Core -->
-<ellipse cx="450" cy="310" rx="96" ry="68" fill="rgba(0,229,195,0.15)" stroke="#00e5c3" stroke-width="2" stroke-opacity=".7"/>
-<text x="450" y="297" text-anchor="middle" font-size="11" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">RING 1</text>
-<text x="450" y="312" text-anchor="middle" font-size="9.5" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">SOVEREIGN</text>
-<text x="450" y="326" text-anchor="middle" font-size="9" fill="#b8cce4" font-family="IBM Plex Mono,monospace">PATIENT DATA</text>
-<text x="450" y="340" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">National HSM Keys</text>
-
-<!-- Callout boxes - 6 around the diagram -->
-<!-- Left callouts -->
-<rect x="12" y="110" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(255,90,90,.3)" stroke-width="1"/>
-<line x1="168" y1="146" x2="234" y2="280" stroke="rgba(255,90,90,.3)" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="90" y="130" text-anchor="middle" font-size="8.5" fill="#ff5a5a" font-weight="700" font-family="IBM Plex Mono,monospace">PERIMETER (R6)</text>
-<text x="90" y="146" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AWS Shield Advanced</text>
-<text x="90" y="160" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AWS WAF · CloudFront</text>
-<text x="90" y="174" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">GuardDuty · Security Hub</text>
-
-<rect x="12" y="220" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<line x1="168" y1="256" x2="220" y2="300" stroke="rgba(245,166,35,.3)" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="90" y="240" text-anchor="middle" font-size="8.5" fill="#f5a623" font-weight="700" font-family="IBM Plex Mono,monospace">NETWORK (R5)</text>
-<text x="90" y="256" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">VPC + Private subnets</text>
-<text x="90" y="270" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Calico CNI deny-all</text>
-<text x="90" y="284" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">VPN/PrivateLink only</text>
-
-<rect x="12" y="330" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(155,111,255,.3)" stroke-width="1"/>
-<line x1="168" y1="366" x2="224" y2="340" stroke="rgba(155,111,255,.3)" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="90" y="350" text-anchor="middle" font-size="8.5" fill="#9b6fff" font-weight="700" font-family="IBM Plex Mono,monospace">WORKLOAD ID (R4)</text>
-<text x="90" y="366" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">SPIFFE/SPIRE SVIDs</text>
-<text x="90" y="380" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Istio mTLS service mesh</text>
-<text x="90" y="394" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Certificate rotation: 24hr</text>
-
-<!-- Right callouts -->
-<rect x="732" y="110" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(79,163,255,.3)" stroke-width="1"/>
-<line x1="732" y1="146" x2="666" y2="278" stroke="rgba(79,163,255,.3)" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="810" y="130" text-anchor="middle" font-size="8.5" fill="#4fa3ff" font-weight="700" font-family="IBM Plex Mono,monospace">API AUTH (R3)</text>
-<text x="810" y="146" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">OPA Rego policies</text>
-<text x="810" y="160" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">SMART on FHIR scopes</text>
-<text x="810" y="174" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Audit: every API call</text>
-
-<rect x="732" y="220" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(0,229,195,.3)" stroke-width="1"/>
-<line x1="732" y1="256" x2="680" y2="280" stroke="rgba(0,229,195,.3)" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="810" y="240" text-anchor="middle" font-size="8.5" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">DATA ENCRYPT (R2)</text>
-<text x="810" y="256" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AES-256-GCM at rest</text>
-<text x="810" y="270" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">PQC: Kyber + Dilithium</text>
-<text x="810" y="284" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">National HSM — BYOK</text>
-
-<rect x="732" y="330" width="156" height="72" rx="6" fill="rgba(11,23,51,0.95)" stroke="rgba(0,229,195,.55)" stroke-width="1.5"/>
-<line x1="732" y1="366" x2="546" y2="330" stroke="rgba(0,229,195,.4)" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="810" y="350" text-anchor="middle" font-size="8.5" fill="#00e5c3" font-weight="700" font-family="IBM Plex Mono,monospace">CORE (R1)</text>
-<text x="810" y="366" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Patient data vault</text>
-<text x="810" y="380" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">DP + HE protected</text>
-<text x="810" y="394" text-anchor="middle" font-size="8" fill="#00e5c3" font-family="IBM Plex Mono,monospace">Tilaverse access: ZERO</text>
-
-<!-- UEBA/SOAR indicator -->
-<rect x="300" y="555" width="300" height="42" rx="6" fill="rgba(255,90,90,0.08)" stroke="rgba(255,90,90,.3)" stroke-width="1"/>
-<text x="450" y="572" text-anchor="middle" font-size="9" fill="#ff5a5a" font-weight="700" font-family="IBM Plex Mono,monospace">UEBA ML BASELINE · MISP THREAT INTEL · SOAR AUTO-CONTAIN</text>
-<text x="450" y="586" text-anchor="middle" font-size="8.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Nation-state grade detection · 72hr tested offline clinical continuity mode</text>
-
-<!-- Zero label top -->
-<text x="450" y="16" text-anchor="middle" font-size="10" fill="#ff5a5a" font-weight="700" letter-spacing="3" font-family="IBM Plex Mono,monospace">ZERO-TRUST SECURITY — ALL ACCESS CONTINUOUSLY VERIFIED</text>
-</svg>
-<div class="leg">
-  <div class="li2"><div class="ld" style="background:#ff5a5a"></div>Ring 6 — National Perimeter</div>
-  <div class="li2"><div class="ld" style="background:#f5a623"></div>Ring 5 — Network Isolation</div>
-  <div class="li2"><div class="ld" style="background:#9b6fff"></div>Ring 4 — Workload Identity</div>
-  <div class="li2"><div class="ld" style="background:#4fa3ff"></div>Ring 3 — API Authorization</div>
-  <div class="li2"><div class="ld" style="background:#00e5c3"></div>Ring 2 — Data Encryption · Ring 1 — Sovereign Core</div>
-</div>
-</div>
-
-<!-- ── DIAGRAM 4: CLOUD INFRASTRUCTURE ARCHITECTURE ───────────────────── -->
-<div class="dw">
-<div class="dw-hdr"><h4>Diagram 04</h4><h2>Multi-Cloud Sovereign Infrastructure Design</h2></div>
-<div class="dt">AWS GOVCLOUD · AZURE GOVERNMENT · GOOGLE VERTEX AI · ORACLE NATIONAL · GOOGLE DISTRIBUTED CLOUD — PER-COUNTRY ISOLATION</div>
-<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:960px;display:block;margin:0 auto">
-
-<!-- Global Control Plane -->
-<rect x="10" y="10" width="940" height="56" rx="8" fill="rgba(155,111,255,0.08)" stroke="#9b6fff" stroke-width="1.5" stroke-opacity=".5"/>
-<text x="480" y="31" text-anchor="middle" font-size="9" fill="#9b6fff" font-weight="700" letter-spacing="2" font-family="IBM Plex Mono,monospace">TILAVERSE GLOBAL CONTROL PLANE — ABUJA, NIGERIA</text>
-<text x="480" y="48" text-anchor="middle" font-size="8.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">CI/CD Pipeline · Model R&amp;D · Security Operations · Federated Learning Orchestration · SRE 24/7 (Zero Patient Data Access)</text>
-
-<!-- Arrow down -->
-<line x1="480" y1="66" x2="480" y2="84" stroke="#6e86a8" stroke-width="1" stroke-dasharray="3,3"/>
-<polygon points="475,84 485,84 480,91" fill="#6e86a8" opacity=".6"/>
-
-<!-- Tier label -->
-<text x="40" y="100" font-size="8" fill="#3e5070" letter-spacing="1" font-family="IBM Plex Mono,monospace">TIER 1 — PRIMARY PRODUCTION</text>
-
-<!-- AWS GovCloud -->
-<rect x="10" y="106" width="300" height="144" rx="8" fill="rgba(255,153,0,0.05)" stroke="rgba(255,153,0,0.4)" stroke-width="1.5"/>
-<rect x="10" y="106" width="300" height="22" rx="8" fill="rgba(255,153,0,0.12)"/>
-<text x="160" y="120" text-anchor="middle" font-size="9" fill="#ff9900" font-weight="700" letter-spacing="1" font-family="IBM Plex Mono,monospace">AWS GOVCLOUD — PRIMARY</text>
-<text x="160" y="137" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">af-south-1 · me-south-1 · sa-east-1</text>
-
-<rect x="20" y="148" width="84" height="38" rx="4" fill="rgba(255,153,0,0.08)" stroke="rgba(255,153,0,0.25)" stroke-width="1"/>
-<text x="62" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">EKS Cluster</text>
-<text x="62" y="177" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">K8s workloads</text>
-
-<rect x="116" y="148" width="84" height="38" rx="4" fill="rgba(255,153,0,0.08)" stroke="rgba(255,153,0,0.25)" stroke-width="1"/>
-<text x="158" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">MSK Kafka</text>
-<text x="158" y="177" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">10B+ events/day</text>
-
-<rect x="212" y="148" width="88" height="38" rx="4" fill="rgba(255,153,0,0.08)" stroke="rgba(255,153,0,0.25)" stroke-width="1"/>
-<text x="256" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">HealthLake</text>
-<text x="256" y="177" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">FHIR R4 native</text>
-
-<rect x="20" y="196" width="84" height="38" rx="4" fill="rgba(255,153,0,0.08)" stroke="rgba(255,153,0,0.25)" stroke-width="1"/>
-<text x="62" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">CloudHSM</text>
-<text x="62" y="225" text-anchor="middle" font-size="8" fill="#ff9900" font-family="IBM Plex Mono,monospace">BYOK keys</text>
-
-<rect x="116" y="196" width="84" height="38" rx="4" fill="rgba(255,153,0,0.08)" stroke="rgba(255,153,0,0.25)" stroke-width="1"/>
-<text x="158" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">RDS Aurora</text>
-<text x="158" y="225" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">ACID clinical data</text>
-
-<rect x="212" y="196" width="88" height="38" rx="4" fill="rgba(255,153,0,0.08)" stroke="rgba(255,153,0,0.25)" stroke-width="1"/>
-<text x="256" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">GuardDuty</text>
-<text x="256" y="225" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Threat detection</text>
-
-<!-- Azure Government -->
-<rect x="326" y="106" width="300" height="144" rx="8" fill="rgba(0,114,198,0.05)" stroke="rgba(0,163,224,0.4)" stroke-width="1.5"/>
-<rect x="326" y="106" width="300" height="22" rx="8" fill="rgba(0,114,198,0.12)"/>
-<text x="476" y="120" text-anchor="middle" font-size="9" fill="#00a3e0" font-weight="700" letter-spacing="1" font-family="IBM Plex Mono,monospace">AZURE GOVERNMENT — GULF</text>
-<text x="476" y="137" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">me-central · me-central-2 · northeurope</text>
-
-<rect x="336" y="148" width="88" height="38" rx="4" fill="rgba(0,114,198,0.1)" stroke="rgba(0,163,224,0.25)" stroke-width="1"/>
-<text x="380" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AKS Cluster</text>
-<text x="380" y="177" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">K8s workloads</text>
-
-<rect x="436" y="148" width="90" height="38" rx="4" fill="rgba(0,114,198,0.1)" stroke="rgba(0,163,224,0.25)" stroke-width="1"/>
-<text x="481" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">AHDS FHIR R4</text>
-<text x="481" y="177" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Native health API</text>
-
-<rect x="538" y="148" width="78" height="38" rx="4" fill="rgba(0,114,198,0.1)" stroke="rgba(0,163,224,0.25)" stroke-width="1"/>
-<text x="577" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Confidential</text>
-<text x="577" y="177" text-anchor="middle" font-size="8" fill="#00a3e0" font-family="IBM Plex Mono,monospace">VMs (TDX)</text>
-
-<rect x="336" y="196" width="88" height="38" rx="4" fill="rgba(0,114,198,0.1)" stroke="rgba(0,163,224,0.25)" stroke-width="1"/>
-<text x="380" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Azure HSM</text>
-<text x="380" y="225" text-anchor="middle" font-size="8" fill="#00a3e0" font-family="IBM Plex Mono,monospace">HYOK model</text>
-
-<rect x="436" y="196" width="90" height="38" rx="4" fill="rgba(0,114,198,0.1)" stroke="rgba(0,163,224,0.25)" stroke-width="1"/>
-<text x="481" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Entra ID</text>
-<text x="481" y="225" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">SAML/OIDC IdP</text>
-
-<rect x="538" y="196" width="78" height="38" rx="4" fill="rgba(0,114,198,0.1)" stroke="rgba(0,163,224,0.25)" stroke-width="1"/>
-<text x="577" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Event Hubs</text>
-<text x="577" y="225" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Kafka compat.</text>
-
-<!-- Tier 2 Label -->
-<text x="40" y="268" font-size="8" fill="#3e5070" letter-spacing="1" font-family="IBM Plex Mono,monospace">TIER 2 — AI/ML TRAINING</text>
-
-<!-- Google Vertex AI -->
-<rect x="648" y="106" width="300" height="144" rx="8" fill="rgba(66,133,244,0.05)" stroke="rgba(52,168,83,0.4)" stroke-width="1.5"/>
-<rect x="648" y="106" width="300" height="22" rx="8" fill="rgba(66,133,244,0.1)"/>
-<text x="798" y="120" text-anchor="middle" font-size="9" fill="#4285f4" font-weight="700" letter-spacing="1" font-family="IBM Plex Mono,monospace">GOOGLE VERTEX AI — ML TRAINING</text>
-<text x="798" y="137" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">us-central1 · europe-west4 · asia-south1</text>
-
-<rect x="658" y="148" width="120" height="38" rx="4" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.25)" stroke-width="1"/>
-<text x="718" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">TPU v4/v5p Pods</text>
-<text x="718" y="177" text-anchor="middle" font-size="8" fill="#4285f4" font-family="IBM Plex Mono,monospace">$18M vs $80M on-prem</text>
-
-<rect x="790" y="148" width="148" height="38" rx="4" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.25)" stroke-width="1"/>
-<text x="864" y="163" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Vertex AI Pipelines</text>
-<text x="864" y="177" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Model Registry · MLOps</text>
-
-<rect x="658" y="196" width="120" height="38" rx="4" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.25)" stroke-width="1"/>
-<text x="718" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">GKE Autopilot</text>
-<text x="718" y="225" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Managed K8s</text>
-
-<rect x="790" y="196" width="148" height="38" rx="4" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.25)" stroke-width="1"/>
-<text x="864" y="211" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">BigQuery</text>
-<text x="864" y="225" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">GWAS · Analytics</text>
-
-<!-- Tier 3/4 row -->
-<text x="40" y="278" font-size="8" fill="#3e5070" letter-spacing="1" font-family="IBM Plex Mono,monospace">TIER 3 — ARCHIVE + NON-WESTERN        TIER 4 — AIR-GAPPED MAX SOVEREIGNTY</text>
-
-<!-- Oracle National Cloud -->
-<rect x="10" y="282" width="460" height="110" rx="8" fill="rgba(200,0,0,0.04)" stroke="rgba(200,70,52,0.38)" stroke-width="1.5"/>
-<rect x="10" y="282" width="460" height="22" rx="8" fill="rgba(200,0,0,0.1)"/>
-<text x="240" y="296" text-anchor="middle" font-size="9" fill="#c74634" font-weight="700" letter-spacing="1" font-family="IBM Plex Mono,monospace">ORACLE NATIONAL CLOUD — ARCHIVE + AFRICA/GULF</text>
-<text x="240" y="315" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">40+ national zones globally · UAE · Saudi · Ghana · East Africa</text>
-
-<rect x="22" y="326" width="130" height="54" rx="4" fill="rgba(200,0,0,0.07)" stroke="rgba(200,70,52,0.22)" stroke-width="1"/>
-<text x="87" y="343" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Object Storage</text>
-<text x="87" y="356" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">VCF/BAM/FASTQ archive</text>
-<text x="87" y="369" text-anchor="middle" font-size="8" fill="#3e5070" font-family="IBM Plex Mono,monospace">Genomic long-term store</text>
-
-<rect x="164" y="326" width="130" height="54" rx="4" fill="rgba(200,0,0,0.07)" stroke="rgba(200,70,52,0.22)" stroke-width="1"/>
-<text x="229" y="343" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Exadata</text>
-<text x="229" y="356" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">OLAP analytics</text>
-<text x="229" y="369" text-anchor="middle" font-size="8" fill="#3e5070" font-family="IBM Plex Mono,monospace">Population cohort</text>
-
-<rect x="306" y="326" width="154" height="54" rx="4" fill="rgba(200,0,0,0.07)" stroke="rgba(200,70,52,0.22)" stroke-width="1"/>
-<text x="383" y="343" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">OCI Data Science</text>
-<text x="383" y="356" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Jupyter notebooks</text>
-<text x="383" y="369" text-anchor="middle" font-size="8" fill="#3e5070" font-family="IBM Plex Mono,monospace">Research workbench</text>
-
-<!-- Google Distributed Cloud -->
-<rect x="484" y="282" width="464" height="110" rx="8" fill="rgba(155,111,255,0.04)" stroke="rgba(155,111,255,0.42)" stroke-width="1.5"/>
-<rect x="484" y="282" width="464" height="22" rx="8" fill="rgba(155,111,255,0.1)"/>
-<text x="716" y="296" text-anchor="middle" font-size="9" fill="#9b6fff" font-weight="700" letter-spacing="1" font-family="IBM Plex Mono,monospace">GOOGLE DISTRIBUTED CLOUD — MAX SOVEREIGNTY</text>
-<text x="716" y="315" text-anchor="middle" font-size="8" fill="#9b6fff" font-family="IBM Plex Mono,monospace">On-Premise National Data Centre · Gov't-Owned Hardware · Google Software Only · Zero Cloud Access</text>
-
-<rect x="496" y="326" width="134" height="54" rx="4" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,0.25)" stroke-width="1"/>
-<text x="563" y="343" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">GKE On-Prem</text>
-<text x="563" y="356" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">K8s on-premise</text>
-<text x="563" y="369" text-anchor="middle" font-size="8" fill="#3e5070" font-family="IBM Plex Mono,monospace">Full air-gap option</text>
-
-<rect x="642" y="326" width="134" height="54" rx="4" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,0.25)" stroke-width="1"/>
-<text x="709" y="343" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Anthos Config</text>
-<text x="709" y="356" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Policy-as-code</text>
-<text x="709" y="369" text-anchor="middle" font-size="8" fill="#3e5070" font-family="IBM Plex Mono,monospace">GitOps delivery</text>
-
-<rect x="788" y="326" width="150" height="54" rx="4" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,0.25)" stroke-width="1"/>
-<text x="863" y="343" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Bare Metal K8s</text>
-<text x="863" y="356" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">NVIDIA GPU nodes</text>
-<text x="863" y="369" text-anchor="middle" font-size="8" fill="#3e5070" font-family="IBM Plex Mono,monospace">National inference</text>
-
-<!-- Cross-cloud connectors (FL gradient) -->
-<line x1="310" y1="250" x2="326" y2="250" stroke="#9b6fff" stroke-width="1" stroke-dasharray="6,4" opacity=".5"/>
-<text x="318" y="247" text-anchor="middle" font-size="7.5" fill="#9b6fff" font-family="IBM Plex Mono,monospace">FL</text>
-
-<!-- Common Infra row -->
-<rect x="10" y="408" width="938" height="80" rx="8" fill="rgba(0,229,195,0.04)" stroke="rgba(0,229,195,0.28)" stroke-width="1.5"/>
-<text x="480" y="426" text-anchor="middle" font-size="9" fill="#00e5c3" font-weight="700" letter-spacing="2" font-family="IBM Plex Mono,monospace">COMMON SOVEREIGN SERVICES — DEPLOYED TO EVERY COUNTRY TENANT</text>
-<rect x="22" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="76" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Hyperledger</text>
-<text x="76" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Fabric audit chain</text>
-
-<rect x="142" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="196" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Flower FL Node</text>
-<text x="196" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Hospital edge agents</text>
-
-<rect x="262" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="316" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Istio Service Mesh</text>
-<text x="316" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">mTLS all-services</text>
-
-<rect x="382" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="436" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Prometheus/Grafana</text>
-<text x="436" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Observability stack</text>
-
-<rect x="502" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="556" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Terraform/OpenTofu</text>
-<text x="556" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">IaC provisioning</text>
-
-<rect x="622" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="676" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">OPA + Kyverno</text>
-<text x="676" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Policy enforcement</text>
-
-<rect x="742" y="434" width="108" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="796" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">SPIFFE/SPIRE</text>
-<text x="796" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Workload identity</text>
-
-<rect x="862" y="434" width="76" height="44" rx="4" fill="rgba(0,229,195,0.07)" stroke="rgba(0,229,195,0.2)" stroke-width="1"/>
-<text x="900" y="451" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">ArgoCD</text>
-<text x="900" y="466" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">GitOps deploy</text>
-
-<!-- Cost savings callout -->
-<text x="480" y="510" text-anchor="middle" font-size="10" fill="#22d38c" font-weight="700" font-family="IBM Plex Mono,monospace">CLOUD-NATIVE COST ADVANTAGE: $18M MEDLLM TRAINING VS $80M+ ON-PREMISE GPU CLUSTER EQUIVALENT</text>
-<text x="480" y="528" text-anchor="middle" font-size="9" fill="#3e5070" font-family="IBM Plex Mono,monospace">ZERO CAPITAL EXPENDITURE FOR COUNTRIES · ALL INFRASTRUCTURE AS OPERATING EXPENSE IN LICENSE FEE</text>
-</svg>
-<div class="leg">
-  <div class="li2"><div class="ld" style="background:#ff9900"></div>AWS GovCloud — Africa, Americas, SEA</div>
-  <div class="li2"><div class="ld" style="background:#00a3e0"></div>Azure Government — Gulf, Europe</div>
-  <div class="li2"><div class="ld" style="background:#4285f4"></div>Google Vertex AI — Model Training (all countries)</div>
-  <div class="li2"><div class="ld" style="background:#c74634"></div>Oracle National Cloud — Archive, Africa, Gulf</div>
-  <div class="li2"><div class="ld" style="background:#9b6fff"></div>Google Distributed Cloud — Maximum Sovereignty (on-prem)</div>
-</div>
-</div>
-
-<!-- ── DIAGRAM 5: REAL-TIME HEALTH DATA PIPELINE ──────────────────────── -->
-<div class="dw">
-<div class="dw-hdr"><h4>Diagram 05</h4><h2>Real-Time Health Data Pipeline — Ingestion to AI Inference</h2></div>
-<div class="dt">10B+ EVENTS/DAY · &lt;100ms HOT PATH LATENCY · KAFKA EVENT BACKBONE · FHIR NATIVE · DP-PROTECTED ANALYTICS</div>
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:960px;display:block;margin:0 auto">
-<defs>
-<marker id="mFwd" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#4fa3ff" opacity=".8"/></marker>
-<marker id="mGrn" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#22d38c" opacity=".8"/></marker>
-<marker id="mAmb" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#f5a623" opacity=".8"/></marker>
-<marker id="mPrp" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#9b6fff" opacity=".8"/></marker>
-</defs>
-
-<!-- Stage 1: Sources -->
-<text x="72" y="16" text-anchor="middle" font-size="8" fill="#3e5070" letter-spacing="1.5" font-family="IBM Plex Mono,monospace">STAGE 1 — SOURCES</text>
-<rect x="10" y="22" width="124" height="390" rx="8" fill="rgba(0,229,195,0.04)" stroke="rgba(0,229,195,0.25)" stroke-width="1.2"/>
-
-<rect x="20" y="32" width="104" height="48" rx="5" fill="rgba(0,229,195,0.09)" stroke="rgba(0,229,195,.28)" stroke-width="1"/>
-<text x="72" y="52" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">EHR Systems</text>
-<text x="72" y="65" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">HL7 v2/FHIR R4</text>
-<text x="72" y="74" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">10,000+ hospitals</text>
-
-<rect x="20" y="90" width="104" height="48" rx="5" fill="rgba(0,229,195,0.09)" stroke="rgba(0,229,195,.28)" stroke-width="1"/>
-<text x="72" y="110" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Wearables/IoT</text>
-<text x="72" y="123" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">IEEE 11073 BLE/5G</text>
-<text x="72" y="132" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">ECG · CGM · SpO2</text>
-
-<rect x="20" y="148" width="104" height="48" rx="5" fill="rgba(0,229,195,0.09)" stroke="rgba(0,229,195,.28)" stroke-width="1"/>
-<text x="72" y="168" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Lab Systems (LIS)</text>
-<text x="72" y="181" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">HL7 ORU → FHIR</text>
-<text x="72" y="190" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">LOINC mapped</text>
-
-<rect x="20" y="206" width="104" height="48" rx="5" fill="rgba(0,229,195,0.09)" stroke="rgba(0,229,195,.28)" stroke-width="1"/>
-<text x="72" y="226" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">PACS/DICOM</text>
-<text x="72" y="239" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">DICOM WADO-RS</text>
-<text x="72" y="248" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Imaging archive</text>
-
-<rect x="20" y="264" width="104" height="48" rx="5" fill="rgba(0,229,195,0.09)" stroke="rgba(0,229,195,.28)" stroke-width="1"/>
-<text x="72" y="284" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">ED / ADT Events</text>
-<text x="72" y="297" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Admissions/Discharge</text>
-<text x="72" y="306" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Encounter events</text>
-
-<rect x="20" y="322" width="104" height="48" rx="5" fill="rgba(0,229,195,0.09)" stroke="rgba(0,229,195,.28)" stroke-width="1"/>
-<text x="72" y="342" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Wastewater/Env.</text>
-<text x="72" y="355" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">PM2.5 · SARS-CoV2</text>
-<text x="72" y="364" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Surveillance sensors</text>
-
-<!-- Arrows from sources to ingestion -->
-<line x1="124" y1="215" x2="152" y2="215" stroke="#4fa3ff" stroke-width="1.5" marker-end="url(#mFwd)" opacity=".7"/>
-
-<!-- Stage 2: Ingestion -->
-<text x="198" y="16" text-anchor="middle" font-size="8" fill="#3e5070" letter-spacing="1.5" font-family="IBM Plex Mono,monospace">STAGE 2 — INGESTION</text>
-<rect x="146" y="22" width="108" height="390" rx="8" fill="rgba(79,163,255,0.04)" stroke="rgba(79,163,255,0.25)" stroke-width="1.2"/>
-
-<rect x="156" y="32" width="88" height="56" rx="5" fill="rgba(79,163,255,0.1)" stroke="rgba(79,163,255,.3)" stroke-width="1"/>
-<text x="200" y="54" text-anchor="middle" font-size="9" fill="#4fa3ff" font-weight="700" font-family="IBM Plex Mono,monospace">FHIR Gateway</text>
-<text x="200" y="68" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">HL7 v2/v3→R4</text>
-<text x="200" y="80" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">SMART on FHIR</text>
-
-<rect x="156" y="100" width="88" height="56" rx="5" fill="rgba(79,163,255,0.08)" stroke="rgba(79,163,255,.22)" stroke-width="1"/>
-<text x="200" y="122" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Data Quality AI</text>
-<text x="200" y="136" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Completeness</text>
-<text x="200" y="148" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Auto-remediation</text>
-
-<rect x="156" y="168" width="88" height="56" rx="5" fill="rgba(79,163,255,0.08)" stroke="rgba(79,163,255,.22)" stroke-width="1"/>
-<text x="200" y="190" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Pseudonymiser</text>
-<text x="200" y="204" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">AES-SIV determ.</text>
-<text x="200" y="216" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">HSM-backed</text>
-
-<rect x="156" y="236" width="88" height="56" rx="5" fill="rgba(79,163,255,0.08)" stroke="rgba(79,163,255,.22)" stroke-width="1"/>
-<text x="200" y="258" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Clinical NLP</text>
-<text x="200" y="272" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">NER · Negation</text>
-<text x="200" y="284" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">SNOMED CT</text>
-
-<rect x="156" y="304" width="88" height="56" rx="5" fill="rgba(79,163,255,0.08)" stroke="rgba(79,163,255,.22)" stroke-width="1"/>
-<text x="200" y="326" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Schema Registry</text>
-<text x="200" y="340" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Avro / Protobuf</text>
-<text x="200" y="352" text-anchor="middle" font-size="7.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">Backward compat.</text>
-
-<!-- Arrow to Kafka -->
-<line x1="254" y1="215" x2="278" y2="215" stroke="#f5a623" stroke-width="2" marker-end="url(#mAmb)" opacity=".8"/>
-
-<!-- Stage 3: Kafka Event Bus -->
-<text x="348" y="16" text-anchor="middle" font-size="8" fill="#3e5070" letter-spacing="1.5" font-family="IBM Plex Mono,monospace">STAGE 3 — KAFKA EVENT BUS</text>
-<rect x="272" y="22" width="154" height="390" rx="8" fill="rgba(245,166,35,0.05)" stroke="rgba(245,166,35,0.35)" stroke-width="1.8"/>
-<text x="349" y="40" text-anchor="middle" font-size="9.5" fill="#f5a623" font-weight="700" font-family="IBM Plex Mono,monospace">Apache Kafka MSK</text>
-<text x="349" y="55" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">10B+ events / day · &lt;100ms</text>
-
-<rect x="282" y="66" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="85" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">clinical-events (ADT/orders/results)</text>
-
-<rect x="282" y="104" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="123" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">vitals-streaming (IoMT/wearables)</text>
-
-<rect x="282" y="142" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="161" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">medication-events (dispense/admin)</text>
-
-<rect x="282" y="180" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="199" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">alert-events (AI outputs / RRT)</text>
-
-<rect x="282" y="218" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="237" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">imaging-events (DICOM received)</text>
-
-<rect x="282" y="256" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="275" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">genomics-events (variant calls)</text>
-
-<rect x="282" y="294" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="313" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">surveillance-events (syndromic)</text>
-
-<rect x="282" y="332" width="134" height="30" rx="4" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.3)" stroke-width="1"/>
-<text x="349" y="351" text-anchor="middle" font-size="8.5" fill="#b8cce4" font-family="IBM Plex Mono,monospace">audit-events (Hyperledger feed)</text>
-
-<!-- Arrow to Consumers -->
-<line x1="426" y1="215" x2="450" y2="215" stroke="#9b6fff" stroke-width="2" marker-end="url(#mPrp)" opacity=".8"/>
-
-<!-- Stage 4: Stream Processing -->
-<text x="504" y="16" text-anchor="middle" font-size="8" fill="#3e5070" letter-spacing="1.5" font-family="IBM Plex Mono,monospace">STAGE 4 — STREAM PROCESSING</text>
-<rect x="444" y="22" width="130" height="390" rx="8" fill="rgba(155,111,255,0.04)" stroke="rgba(155,111,255,0.25)" stroke-width="1.2"/>
-
-<rect x="454" y="32" width="110" height="44" rx="5" fill="rgba(155,111,255,0.1)" stroke="rgba(155,111,255,.28)" stroke-width="1"/>
-<text x="509" y="52" text-anchor="middle" font-size="9" fill="#9b6fff" font-weight="700" font-family="IBM Plex Mono,monospace">Kafka Streams</text>
-<text x="509" y="66" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">Real-time joins · CEP</text>
-
-<rect x="454" y="86" width="110" height="44" rx="5" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,.22)" stroke-width="1"/>
-<text x="509" y="106" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Apache Flink</text>
-<text x="509" y="120" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Stateful stream ops</text>
-
-<rect x="454" y="140" width="110" height="44" rx="5" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,.22)" stroke-width="1"/>
-<text x="509" y="160" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Sepsis CEP Rule</text>
-<text x="509" y="174" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">SOFA score streaming</text>
-
-<rect x="454" y="194" width="110" height="44" rx="5" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,.22)" stroke-width="1"/>
-<text x="509" y="214" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Anomaly Engine</text>
-<text x="509" y="228" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Vitals · Lab outliers</text>
-
-<rect x="454" y="248" width="110" height="44" rx="5" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,.22)" stroke-width="1"/>
-<text x="509" y="268" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">DP Noise Injection</text>
-<text x="509" y="282" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">e=1.0 before analytics</text>
-
-<rect x="454" y="302" width="110" height="44" rx="5" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,.22)" stroke-width="1"/>
-<text x="509" y="322" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Enrichment Layer</text>
-<text x="509" y="336" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Patient context join</text>
-
-<!-- Arrow to AI -->
-<line x1="574" y1="215" x2="598" y2="215" stroke="#22d38c" stroke-width="2" marker-end="url(#mGrn)" opacity=".8"/>
-
-<!-- Stage 5: AI Inference -->
-<text x="672" y="16" text-anchor="middle" font-size="8" fill="#3e5070" letter-spacing="1.5" font-family="IBM Plex Mono,monospace">STAGE 5 — AI INFERENCE</text>
-<rect x="592" y="22" width="160" height="390" rx="8" fill="rgba(34,211,140,0.04)" stroke="rgba(34,211,140,0.28)" stroke-width="1.5"/>
-<text x="672" y="40" text-anchor="middle" font-size="9.5" fill="#22d38c" font-weight="700" font-family="IBM Plex Mono,monospace">&lt;100ms Hot Path</text>
-
-<rect x="602" y="50" width="140" height="44" rx="5" fill="rgba(34,211,140,0.1)" stroke="rgba(34,211,140,.3)" stroke-width="1"/>
-<text x="672" y="70" text-anchor="middle" font-size="9" fill="#22d38c" font-weight="700" font-family="IBM Plex Mono,monospace">MedLLM Inference</text>
-<text x="672" y="84" text-anchor="middle" font-size="8" fill="#b8cce4" font-family="IBM Plex Mono,monospace">4-bit quant GPU · vLLM</text>
-
-<rect x="602" y="104" width="140" height="44" rx="5" fill="rgba(34,211,140,0.08)" stroke="rgba(34,211,140,.22)" stroke-width="1"/>
-<text x="672" y="124" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Imaging AI Inference</text>
-<text x="672" y="138" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">DICOM → PACS result</text>
-
-<rect x="602" y="158" width="140" height="44" rx="5" fill="rgba(34,211,140,0.08)" stroke="rgba(34,211,140,.22)" stroke-width="1"/>
-<text x="672" y="178" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Sepsis Predictor</text>
-<text x="672" y="192" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">6hr horizon · RRT trigger</text>
-
-<rect x="602" y="212" width="140" height="44" rx="5" fill="rgba(34,211,140,0.08)" stroke="rgba(34,211,140,.22)" stroke-width="1"/>
-<text x="672" y="232" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Differential Dx AI</text>
-<text x="672" y="246" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">10K+ conditions ranked</text>
-
-<rect x="602" y="266" width="140" height="44" rx="5" fill="rgba(34,211,140,0.08)" stroke="rgba(34,211,140,.22)" stroke-width="1"/>
-<text x="672" y="286" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Outbreak AI</text>
-<text x="672" y="300" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Syndromic anomaly det.</text>
-
-<rect x="602" y="320" width="140" height="44" rx="5" fill="rgba(34,211,140,0.08)" stroke="rgba(34,211,140,.22)" stroke-width="1"/>
-<text x="672" y="340" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">SHAP Explainability</text>
-<text x="672" y="354" text-anchor="middle" font-size="8" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Mandatory attribution</text>
-
-<!-- Arrow to Outputs -->
-<line x1="752" y1="215" x2="776" y2="215" stroke="#ff6eb4" stroke-width="2" marker-end="url(#mFwd)" opacity=".7"/>
-
-<!-- Stage 6: Outputs + Storage -->
-<text x="865" y="16" text-anchor="middle" font-size="8" fill="#3e5070" letter-spacing="1.5" font-family="IBM Plex Mono,monospace">STAGE 6 — OUTPUTS + STORAGE</text>
-<rect x="770" y="22" width="180" height="390" rx="8" fill="rgba(255,110,180,0.04)" stroke="rgba(255,110,180,0.28)" stroke-width="1.2"/>
-
-<rect x="780" y="32" width="160" height="38" rx="5" fill="rgba(255,110,180,0.1)" stroke="rgba(255,110,180,.28)" stroke-width="1"/>
-<text x="860" y="52" text-anchor="middle" font-size="9" fill="#ff6eb4" font-weight="700" font-family="IBM Plex Mono,monospace">FHIR AllergyIntolerance</text>
-<text x="860" y="64" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Clinical decision support triggers</text>
-
-<rect x="780" y="78" width="160" height="38" rx="5" fill="rgba(255,110,180,0.08)" stroke="rgba(255,110,180,.22)" stroke-width="1"/>
-<text x="860" y="98" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">EHR AI Annotations</text>
-<text x="860" y="110" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">FHIR DiagnosticReport write-back</text>
-
-<rect x="780" y="124" width="160" height="38" rx="5" fill="rgba(255,110,180,0.08)" stroke="rgba(255,110,180,.22)" stroke-width="1"/>
-<text x="860" y="144" text-anchor="middle" font-size="9" fill="#f0f6ff" font-family="IBM Plex Mono,monospace">Real-Time Dashboard</text>
-<text x="860" y="156" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Clinician / Ministry / Public</text>
-
-<rect x="780" y="170" width="160" height="38" rx="5" fill="rgba(245,166,35,0.1)" stroke="rgba(245,166,35,.28)" stroke-width="1"/>
-<text x="860" y="190" text-anchor="middle" font-size="9" fill="#f5a623" font-weight="700" font-family="IBM Plex Mono,monospace">Health Data Lake</text>
-<text x="860" y="202" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">NVMe hot / Obj warm / Tape cold</text>
-
-<rect x="780" y="216" width="160" height="38" rx="5" fill="rgba(255,90,90,0.08)" stroke="rgba(255,90,90,.22)" stroke-width="1"/>
-<text x="860" y="236" text-anchor="middle" font-size="9" fill="#ff5a5a" font-weight="700" font-family="IBM Plex Mono,monospace">Hyperledger Audit Log</text>
-<text x="860" y="248" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">Every access immutably recorded</text>
-
-<rect x="780" y="262" width="160" height="38" rx="5" fill="rgba(155,111,255,0.08)" stroke="rgba(155,111,255,.22)" stroke-width="1"/>
-<text x="860" y="282" text-anchor="middle" font-size="9" fill="#9b6fff" font-weight="700" font-family="IBM Plex Mono,monospace">FL Gradient Output</text>
-<text x="860" y="294" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">CKKS-encrypted to global agg.</text>
-
-<rect x="780" y="308" width="160" height="38" rx="5" fill="rgba(34,211,140,0.08)" stroke="rgba(34,211,140,.22)" stroke-width="1"/>
-<text x="860" y="328" text-anchor="middle" font-size="9" fill="#22d38c" font-weight="700" font-family="IBM Plex Mono,monospace">API Ecosystem Output</text>
-<text x="860" y="340" text-anchor="middle" font-size="7.5" fill="#6e86a8" font-family="IBM Plex Mono,monospace">RWE / Surveillance / Pharma APIs</text>
-
-<!-- Latency labels -->
-<text x="480" y="432" text-anchor="middle" font-size="9.5" fill="#f5a623" font-weight="700" font-family="IBM Plex Mono,monospace">HOT PATH: &lt;100ms SOURCE → AI INFERENCE → EHR WRITE-BACK</text>
-<text x="480" y="448" text-anchor="middle" font-size="9" fill="#6e86a8" font-family="IBM Plex Mono,monospace">WARM PATH: &lt;30s for analytics aggregates · COLD PATH: batch GWAS, FL training, population cohort exports</text>
-<text x="480" y="466" text-anchor="middle" font-size="8.5" fill="#3e5070" font-family="IBM Plex Mono,monospace">ALL PATHS: Differential Privacy applied before any aggregate output · Hyperledger audit on every data access event</text>
-</svg>
-<div class="leg">
-  <div class="li2"><div class="ld" style="background:#00e5c3"></div>Source Systems</div>
-  <div class="li2"><div class="ld" style="background:#4fa3ff"></div>Ingestion & Normalisation</div>
-  <div class="li2"><div class="ld" style="background:#f5a623"></div>Kafka Event Bus — 8 topic groups</div>
-  <div class="li2"><div class="ld" style="background:#9b6fff"></div>Stream Processing (Flink/Kafka Streams)</div>
-  <div class="li2"><div class="ld" style="background:#22d38c"></div>AI Inference (&lt;100ms hot path)</div>
-  <div class="li2"><div class="ld" style="background:#ff6eb4"></div>Outputs, Storage, Audit</div>
-</div>
-</div>
-
-</div><!-- /page -->
 </section><!-- /diagrams -->
 
 <!-- ══════════════════════════════════════════════════════════════════════ -->
@@ -2962,12 +2464,12 @@ svg{height:auto}
 <div class="gsec" id="g-prereqs">
   <h4>Prerequisites</h4>
   <h2>What You Need Before Deploying</h2>
-  <div class="mtabs">
-    <div class="mtab active" onclick="switchGuideTab('prereq',0,this)">CLI Deploy</div>
-    <div class="mtab" onclick="switchGuideTab('prereq',1,this)">Dashboard Deploy</div>
-    <div class="mtab" onclick="switchGuideTab('prereq',2,this)">CI/CD Deploy</div>
+  <div class="mtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" class="mtab active" onclick="switchGuideTab('prereq',0,this)">CLI Deploy</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('prereq',1,this)">Dashboard Deploy</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('prereq',2,this)">CI/CD Deploy</button>
   </div>
-  <div class="mpanel active" id="prereq-0">
+  <div role="tabpanel" class="mpanel active" id="prereq-0">
     <ul class="chk">
       <li>Node.js 18+ installed — <code>node --version</code> to verify</li>
       <li>Vercel CLI: <code>npm install -g vercel</code></li>
@@ -2979,14 +2481,14 @@ svg{height:auto}
 <span class="cmd">npm --version</span>        <span class="cmt"># Should be v8.0.0 or higher</span>
 <span class="cmd">vercel --version</span>     <span class="cmt"># After installing: should show Vercel CLI version</span></code></pre>
   </div>
-  <div class="mpanel" id="prereq-1">
+  <div role="tabpanel" class="mpanel" id="prereq-1">
     <ul class="chk">
       <li>Vercel account at vercel.com (free plan works)</li>
       <li>GitHub/GitLab/Bitbucket account (for repository import method)</li>
       <li>OR the deployment files zipped and ready for drag-and-drop</li>
     </ul>
   </div>
-  <div class="mpanel" id="prereq-2">
+  <div role="tabpanel" class="mpanel" id="prereq-2">
     <ul class="chk">
       <li>GitHub repository containing the deployment files</li>
       <li>Vercel project connected to the GitHub repo</li>
@@ -3023,12 +2525,12 @@ svg{height:auto}
 <div class="gsec" id="g-dashboard">
   <h4>Deployment Method 1</h4>
   <h2>Vercel Dashboard (No CLI)</h2>
-  <div class="mtabs">
-    <div class="mtab active" onclick="switchGuideTab('dash',0,this)">GitHub Import</div>
-    <div class="mtab" onclick="switchGuideTab('dash',1,this)">Drag & Drop</div>
-    <div class="mtab" onclick="switchGuideTab('dash',2,this)">Template Deploy</div>
+  <div class="mtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" class="mtab active" onclick="switchGuideTab('dash',0,this)">GitHub Import</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('dash',1,this)">Drag & Drop</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('dash',2,this)">Template Deploy</button>
   </div>
-  <div class="mpanel active" id="dash-0">
+  <div role="tabpanel" class="mpanel active" id="dash-0">
     <ol class="steps">
       <li><h3>Push to GitHub</h3><p>Create a new GitHub repo and push <code>index.html</code> and <code>vercel.json</code> to the main branch.</p></li>
       <li><h3>Import at vercel.com/new</h3><p>Go to <strong>vercel.com/new</strong>, click <em>Import Git Repository</em>, and select your repo.</p></li>
@@ -3036,7 +2538,7 @@ svg{height:auto}
       <li><h3>Deploy</h3><p>Click Deploy. Vercel builds and deploys to a <code>.vercel.app</code> domain in approximately 15 seconds.</p></li>
     </ol>
   </div>
-  <div class="mpanel" id="dash-1">
+  <div role="tabpanel" class="mpanel" id="dash-1">
     <ol class="steps">
       <li><h3>Go to vercel.com/new</h3><p>Log in to your Vercel dashboard and navigate to the new project page.</p></li>
       <li><h3>Drag the folder</h3><p>Drag your project folder (containing <code>index.html</code> and <code>vercel.json</code>) directly onto the Vercel dashboard upload area.</p></li>
@@ -3044,7 +2546,7 @@ svg{height:auto}
     </ol>
     <div class="alert aa"><div class="alert-icon">⚠</div><div>Drag-and-drop deploys create <strong>unlinked projects</strong> — they won't auto-update when you edit files. Use the GitHub import method for projects you will update over time.</div></div>
   </div>
-  <div class="mpanel" id="dash-2">
+  <div role="tabpanel" class="mpanel" id="dash-2">
     <p>Once the project is created in Vercel, every push to <code>main</code> automatically triggers a production deployment. Every pull request automatically creates a preview deployment with its own unique URL — useful for sharing draft changes with stakeholders before publishing.</p>
   </div>
 </div>
@@ -3348,9 +2850,9 @@ function nav(id, btn) {
 function toggleL(card) {
   const wasOpen = card.classList.contains('open');
   // Close all open layer cards first
-  document.querySelectorAll('.lc.open').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.lc.open').forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
   // If this card wasn't open, open it
-  if (!wasOpen) card.classList.add('open');
+  if (!wasOpen) { card.classList.add('open'); card.setAttribute('aria-expanded', 'true'); }
 }
 
 // ── AI Systems filter ─────────────────────────────────────────────────────
@@ -3371,8 +2873,9 @@ function filterAI(layer, btn) {
 function switchGuideTab(group, idx, btn) {
   // Deactivate all tabs in this group
   const allTabs = btn.parentElement.querySelectorAll('.mtab');
-  allTabs.forEach(t => t.classList.remove('active'));
+  allTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
   btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
   // Find all panels for this group
   const panels = document.querySelectorAll('[id^="' + group + '-"]');
   panels.forEach((p, i) => {
@@ -3394,12 +2897,14 @@ function guideTo(id, link) {
 }
 
 // ── Guide scroll spy (IntersectionObserver) ───────────────────────────────
+let guideScrollObserver = null;
 function initGuideScrollSpy() {
   const sections = document.querySelectorAll('.gsec');
   const links = document.querySelectorAll('.guide-sidebar a');
   if (!sections.length || !links.length) return;
 
-  const obs = new IntersectionObserver((entries) => {
+  if (guideScrollObserver) guideScrollObserver.disconnect();
+  guideScrollObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.id;
@@ -3414,7 +2919,7 @@ function initGuideScrollSpy() {
     });
   }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
 
-  sections.forEach(s => obs.observe(s));
+  sections.forEach(s => guideScrollObserver.observe(s));
 }
 
 // ── ARR Chart ────────────────────────────────────────────────────────────
@@ -3430,6 +2935,32 @@ function initChart() {
   const services = [85, 120,  95,  80,  70,   60,   55];
   const api      = [ 0,   5,  25,  80, 180,  290,  415];
 
+  const oldFallback = canvas.parentElement.querySelector('.chart-fallback');
+  if (oldFallback) oldFallback.remove();
+  // Keep the projections visible if the optional chart CDN is blocked or offline.
+  if (typeof window.Chart === 'undefined') {
+    const fallback = document.createElement('div');
+    fallback.className = 'chart-fallback';
+    fallback.setAttribute('role', 'img');
+    fallback.setAttribute('aria-label', 'Stacked annual revenue projection by stream, in millions of dollars');
+    const colors = ['#40dfc1', '#4fa3ff', '#9b6fff'];
+    const series = [license, services, api];
+    const bars = years.map((year, i) => {
+      let y = 220;
+      const x = 74 + i * 104;
+      const parts = series.map((values, j) => {
+        const h = values[i] * 0.08;
+        y -= h;
+        return `<rect x="${x}" y="${y.toFixed(1)}" width="48" height="${Math.max(h, 1).toFixed(1)}" fill="${colors[j]}" rx="2"/>`;
+      }).join('');
+      return `${parts}<text x="${x + 24}" y="244" text-anchor="middle">${year}</text>`;
+    }).join('');
+    fallback.innerHTML = `<svg viewBox="0 0 800 265" role="presentation" aria-hidden="true"><line x1="40" y1="220" x2="770" y2="220" stroke="rgba(207,226,244,.3)"/><text x="10" y="64">$2B</text><text x="10" y="144">$1B</text><text x="44" y="224">$0</text>${bars}</svg>`;
+    canvas.hidden = true;
+    canvas.parentElement.appendChild(fallback);
+    return;
+  }
+  canvas.hidden = false;
   chartInstance = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -3521,8 +3052,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation for accessibility
   document.addEventListener('keydown', (e) => {
+    if (e.target.matches('.lc') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault(); toggleL(e.target);
+    }
     if (e.key === 'Escape') {
-      document.querySelectorAll('.lc.open').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.lc.open').forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
     }
   });
 });
