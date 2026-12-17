@@ -299,6 +299,9 @@ code{font-family:var(--fm);font-size:11.5px;color:var(--teal)}
 .rm{font-family:var(--fm);font-size:11px;color:var(--text2);margin-top:10px;line-height:1.8}
 .cc{position:relative;height:320px;background:var(--card);border:1px solid var(--border);
   border-radius:var(--rl);padding:20px;margin:18px 0}
+.chart-fallback{height:100%;display:flex;align-items:center;justify-content:center;color:var(--text2);font:11px var(--fm)}
+.chart-fallback svg{width:100%;height:100%;overflow:visible}
+.chart-fallback text{fill:var(--text2);font:10px var(--fm)}
 .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;
   background:var(--border);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin:16px 0}
 .fmm{background:var(--card);padding:18px;text-align:center;transition:.2s}
@@ -421,7 +424,7 @@ svg{height:auto}
   .logo-wrap{margin-right:auto}
   .nav-scroll{order:3;flex-basis:100%;width:100%;padding:2px 0 4px}
   .hdr-right{margin-left:0}
-  .guide-sidebar{width:190px}
+  .guide-sidebar{width:190px;top:92px;height:calc(100vh - 92px)}
   .guide-main{padding:32px 24px 90px}
   .page{padding-top:30px}
 }
@@ -690,7 +693,7 @@ svg{height:auto}
   <p>The architecture processes <strong style="color:var(--teal)">10B+ health events per day</strong> with AI inference at &lt;100ms hot path latency. Federated learning runs across <strong style="color:var(--purple)">10,000+ hospital nodes</strong> without a single byte of raw patient data crossing institutional or national boundaries.</p>
 </div>
 
-<div class="lc open" onclick="toggleL(this)">
+<div class="lc open" role="button" tabindex="0" aria-expanded="true" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--teal-d);color:var(--teal)">L1</div>
     <div class="lmeta">
@@ -744,7 +747,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--blue-d);color:var(--blue)">L2</div>
     <div class="lmeta">
@@ -798,7 +801,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--purple-d);color:var(--purple)">L3</div>
     <div class="lmeta">
@@ -852,7 +855,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--amber-d);color:var(--amber)">L4</div>
     <div class="lmeta">
@@ -906,7 +909,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--green-d);color:var(--green)">L5</div>
     <div class="lmeta">
@@ -960,7 +963,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--pink-d);color:var(--pink)">L6</div>
     <div class="lmeta">
@@ -1014,7 +1017,7 @@ svg{height:auto}
   </div>
 </div>
 
-<div class="lc " onclick="toggleL(this)">
+<div class="lc " role="button" tabindex="0" aria-expanded="false" onclick="toggleL(this)">
   <div class="lh">
     <div class="lnum" style="background:var(--red-d);color:var(--red)">L7</div>
     <div class="lmeta">
@@ -2461,12 +2464,12 @@ svg{height:auto}
 <div class="gsec" id="g-prereqs">
   <h4>Prerequisites</h4>
   <h2>What You Need Before Deploying</h2>
-  <div class="mtabs">
-    <div class="mtab active" onclick="switchGuideTab('prereq',0,this)">CLI Deploy</div>
-    <div class="mtab" onclick="switchGuideTab('prereq',1,this)">Dashboard Deploy</div>
-    <div class="mtab" onclick="switchGuideTab('prereq',2,this)">CI/CD Deploy</div>
+  <div class="mtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" class="mtab active" onclick="switchGuideTab('prereq',0,this)">CLI Deploy</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('prereq',1,this)">Dashboard Deploy</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('prereq',2,this)">CI/CD Deploy</button>
   </div>
-  <div class="mpanel active" id="prereq-0">
+  <div role="tabpanel" class="mpanel active" id="prereq-0">
     <ul class="chk">
       <li>Node.js 18+ installed — <code>node --version</code> to verify</li>
       <li>Vercel CLI: <code>npm install -g vercel</code></li>
@@ -2478,14 +2481,14 @@ svg{height:auto}
 <span class="cmd">npm --version</span>        <span class="cmt"># Should be v8.0.0 or higher</span>
 <span class="cmd">vercel --version</span>     <span class="cmt"># After installing: should show Vercel CLI version</span></code></pre>
   </div>
-  <div class="mpanel" id="prereq-1">
+  <div role="tabpanel" class="mpanel" id="prereq-1">
     <ul class="chk">
       <li>Vercel account at vercel.com (free plan works)</li>
       <li>GitHub/GitLab/Bitbucket account (for repository import method)</li>
       <li>OR the deployment files zipped and ready for drag-and-drop</li>
     </ul>
   </div>
-  <div class="mpanel" id="prereq-2">
+  <div role="tabpanel" class="mpanel" id="prereq-2">
     <ul class="chk">
       <li>GitHub repository containing the deployment files</li>
       <li>Vercel project connected to the GitHub repo</li>
@@ -2522,12 +2525,12 @@ svg{height:auto}
 <div class="gsec" id="g-dashboard">
   <h4>Deployment Method 1</h4>
   <h2>Vercel Dashboard (No CLI)</h2>
-  <div class="mtabs">
-    <div class="mtab active" onclick="switchGuideTab('dash',0,this)">GitHub Import</div>
-    <div class="mtab" onclick="switchGuideTab('dash',1,this)">Drag & Drop</div>
-    <div class="mtab" onclick="switchGuideTab('dash',2,this)">Template Deploy</div>
+  <div class="mtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" class="mtab active" onclick="switchGuideTab('dash',0,this)">GitHub Import</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('dash',1,this)">Drag & Drop</button>
+    <button type="button" role="tab" aria-selected="false" class="mtab" onclick="switchGuideTab('dash',2,this)">Template Deploy</button>
   </div>
-  <div class="mpanel active" id="dash-0">
+  <div role="tabpanel" class="mpanel active" id="dash-0">
     <ol class="steps">
       <li><h3>Push to GitHub</h3><p>Create a new GitHub repo and push <code>index.html</code> and <code>vercel.json</code> to the main branch.</p></li>
       <li><h3>Import at vercel.com/new</h3><p>Go to <strong>vercel.com/new</strong>, click <em>Import Git Repository</em>, and select your repo.</p></li>
@@ -2535,7 +2538,7 @@ svg{height:auto}
       <li><h3>Deploy</h3><p>Click Deploy. Vercel builds and deploys to a <code>.vercel.app</code> domain in approximately 15 seconds.</p></li>
     </ol>
   </div>
-  <div class="mpanel" id="dash-1">
+  <div role="tabpanel" class="mpanel" id="dash-1">
     <ol class="steps">
       <li><h3>Go to vercel.com/new</h3><p>Log in to your Vercel dashboard and navigate to the new project page.</p></li>
       <li><h3>Drag the folder</h3><p>Drag your project folder (containing <code>index.html</code> and <code>vercel.json</code>) directly onto the Vercel dashboard upload area.</p></li>
@@ -2543,7 +2546,7 @@ svg{height:auto}
     </ol>
     <div class="alert aa"><div class="alert-icon">⚠</div><div>Drag-and-drop deploys create <strong>unlinked projects</strong> — they won't auto-update when you edit files. Use the GitHub import method for projects you will update over time.</div></div>
   </div>
-  <div class="mpanel" id="dash-2">
+  <div role="tabpanel" class="mpanel" id="dash-2">
     <p>Once the project is created in Vercel, every push to <code>main</code> automatically triggers a production deployment. Every pull request automatically creates a preview deployment with its own unique URL — useful for sharing draft changes with stakeholders before publishing.</p>
   </div>
 </div>
@@ -2847,9 +2850,9 @@ function nav(id, btn) {
 function toggleL(card) {
   const wasOpen = card.classList.contains('open');
   // Close all open layer cards first
-  document.querySelectorAll('.lc.open').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.lc.open').forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
   // If this card wasn't open, open it
-  if (!wasOpen) card.classList.add('open');
+  if (!wasOpen) { card.classList.add('open'); card.setAttribute('aria-expanded', 'true'); }
 }
 
 // ── AI Systems filter ─────────────────────────────────────────────────────
@@ -2870,8 +2873,9 @@ function filterAI(layer, btn) {
 function switchGuideTab(group, idx, btn) {
   // Deactivate all tabs in this group
   const allTabs = btn.parentElement.querySelectorAll('.mtab');
-  allTabs.forEach(t => t.classList.remove('active'));
+  allTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
   btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
   // Find all panels for this group
   const panels = document.querySelectorAll('[id^="' + group + '-"]');
   panels.forEach((p, i) => {
@@ -2893,12 +2897,14 @@ function guideTo(id, link) {
 }
 
 // ── Guide scroll spy (IntersectionObserver) ───────────────────────────────
+let guideScrollObserver = null;
 function initGuideScrollSpy() {
   const sections = document.querySelectorAll('.gsec');
   const links = document.querySelectorAll('.guide-sidebar a');
   if (!sections.length || !links.length) return;
 
-  const obs = new IntersectionObserver((entries) => {
+  if (guideScrollObserver) guideScrollObserver.disconnect();
+  guideScrollObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.id;
@@ -2913,7 +2919,7 @@ function initGuideScrollSpy() {
     });
   }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
 
-  sections.forEach(s => obs.observe(s));
+  sections.forEach(s => guideScrollObserver.observe(s));
 }
 
 // ── ARR Chart ────────────────────────────────────────────────────────────
@@ -2929,6 +2935,32 @@ function initChart() {
   const services = [85, 120,  95,  80,  70,   60,   55];
   const api      = [ 0,   5,  25,  80, 180,  290,  415];
 
+  const oldFallback = canvas.parentElement.querySelector('.chart-fallback');
+  if (oldFallback) oldFallback.remove();
+  // Keep the projections visible if the optional chart CDN is blocked or offline.
+  if (typeof window.Chart === 'undefined') {
+    const fallback = document.createElement('div');
+    fallback.className = 'chart-fallback';
+    fallback.setAttribute('role', 'img');
+    fallback.setAttribute('aria-label', 'Stacked annual revenue projection by stream, in millions of dollars');
+    const colors = ['#40dfc1', '#4fa3ff', '#9b6fff'];
+    const series = [license, services, api];
+    const bars = years.map((year, i) => {
+      let y = 220;
+      const x = 74 + i * 104;
+      const parts = series.map((values, j) => {
+        const h = values[i] * 0.08;
+        y -= h;
+        return `<rect x="${x}" y="${y.toFixed(1)}" width="48" height="${Math.max(h, 1).toFixed(1)}" fill="${colors[j]}" rx="2"/>`;
+      }).join('');
+      return `${parts}<text x="${x + 24}" y="244" text-anchor="middle">${year}</text>`;
+    }).join('');
+    fallback.innerHTML = `<svg viewBox="0 0 800 265" role="presentation" aria-hidden="true"><line x1="40" y1="220" x2="770" y2="220" stroke="rgba(207,226,244,.3)"/><text x="10" y="64">$2B</text><text x="10" y="144">$1B</text><text x="44" y="224">$0</text>${bars}</svg>`;
+    canvas.hidden = true;
+    canvas.parentElement.appendChild(fallback);
+    return;
+  }
+  canvas.hidden = false;
   chartInstance = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -3020,8 +3052,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation for accessibility
   document.addEventListener('keydown', (e) => {
+    if (e.target.matches('.lc') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault(); toggleL(e.target);
+    }
     if (e.key === 'Escape') {
-      document.querySelectorAll('.lc.open').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.lc.open').forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
     }
   });
 });
