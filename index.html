@@ -45,6 +45,9 @@ body{background:var(--bg0);color:var(--text1);font-family:var(--fb);font-size:14
 .hdr{position:sticky;top:0;z-index:500;background:rgba(2,12,30,0.95);backdrop-filter:blur(24px) saturate(160%);
   border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;gap:0;height:60px}
 .logo-wrap{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-right:18px}
+.logo-home{display:inline-flex;align-items:center;color:inherit;text-decoration:none;border-radius:4px}
+.logo-home:hover .logo{color:var(--teal)}
+.logo-home:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 .logo{font-family:var(--fh);font-weight:800;font-size:16px;letter-spacing:.09em;color:var(--text0);white-space:nowrap}
 .logo em{color:var(--teal);font-style:normal}
 .logo sup{font-size:8px;color:var(--text3);font-weight:400;vertical-align:super}
@@ -396,6 +399,8 @@ pre code{display:block;font-family:var(--fm);font-size:12px;color:var(--text1);l
 footer{background:var(--bg1);border-top:1px solid var(--border);padding:20px 36px;
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .footer-l{font-family:var(--fm);font-size:10px;color:var(--text3);letter-spacing:.05em}
+.footer-l a{color:inherit;text-decoration:none}
+.footer-l a:hover{color:var(--teal);text-decoration:underline}
 .footer-r{font-family:var(--fm);font-size:9px;color:var(--text4)}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -472,7 +477,9 @@ svg{height:auto}
 <!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
 <div class="hdr">
   <div class="logo-wrap">
-    <div class="logo">SOVEREIGNIX<sup>™</sup>&nbsp;<em>ULTRA</em></div>
+    <a class="logo-home" href="./index.html" aria-label="SOVEREIGNIX Ultra home">
+      <span class="logo">SOVEREIGNIX<sup>™</sup>&nbsp;<em>ULTRA</em></span>
+    </a>
     <div class="conf"><div class="conf-dot"></div>TILAVERSE CONFIDENTIAL</div>
   </div>
   <div class="nav-scroll">
@@ -2424,24 +2431,24 @@ svg{height:auto}
 <!-- Sidebar -->
 <nav class="guide-sidebar">
   <div class="gs-label">Getting Started</div>
-  <a onclick="guideTo('g-overview',this)"><div class="gs-dot" style="background:var(--teal)"></div>Overview</a>
-  <a onclick="guideTo('g-prereqs',this)"><div class="gs-dot" style="background:var(--teal)"></div>Prerequisites</a>
-  <a onclick="guideTo('g-local',this)"><div class="gs-dot" style="background:var(--teal)"></div>Local Development</a>
+  <a href="#g-overview" onclick="guideTo('g-overview',this); return false;"><div class="gs-dot" style="background:var(--teal)"></div>Overview</a>
+  <a href="#g-prereqs" onclick="guideTo('g-prereqs',this); return false;"><div class="gs-dot" style="background:var(--teal)"></div>Prerequisites</a>
+  <a href="#g-local" onclick="guideTo('g-local',this); return false;"><div class="gs-dot" style="background:var(--teal)"></div>Local Development</a>
   <div class="gs-label">Deployment Methods</div>
-  <a onclick="guideTo('g-dashboard',this)"><div class="gs-dot" style="background:var(--blue)"></div>Dashboard Method</a>
-  <a onclick="guideTo('g-cli',this)"><div class="gs-dot" style="background:var(--blue)"></div>CLI Method</a>
-  <a onclick="guideTo('g-github',this)"><div class="gs-dot" style="background:var(--blue)"></div>GitHub Actions</a>
+  <a href="#g-dashboard" onclick="guideTo('g-dashboard',this); return false;"><div class="gs-dot" style="background:var(--blue)"></div>Dashboard Method</a>
+  <a href="#g-cli" onclick="guideTo('g-cli',this); return false;"><div class="gs-dot" style="background:var(--blue)"></div>CLI Method</a>
+  <a href="#g-github" onclick="guideTo('g-github',this); return false;"><div class="gs-dot" style="background:var(--blue)"></div>GitHub Actions</a>
   <div class="gs-label">Configuration</div>
-  <a onclick="guideTo('g-domain',this)"><div class="gs-dot" style="background:var(--amber)"></div>Custom Domain</a>
-  <a onclick="guideTo('g-security',this)"><div class="gs-dot" style="background:var(--amber)"></div>Security Headers</a>
-  <a onclick="guideTo('g-access',this)"><div class="gs-dot" style="background:var(--amber)"></div>Access Control</a>
+  <a href="#g-domain" onclick="guideTo('g-domain',this); return false;"><div class="gs-dot" style="background:var(--amber)"></div>Custom Domain</a>
+  <a href="#g-security" onclick="guideTo('g-security',this); return false;"><div class="gs-dot" style="background:var(--amber)"></div>Security Headers</a>
+  <a href="#g-access" onclick="guideTo('g-access',this); return false;"><div class="gs-dot" style="background:var(--amber)"></div>Access Control</a>
   <div class="gs-label">Country Deployment</div>
-  <a onclick="guideTo('g-phases',this)"><div class="gs-dot" style="background:var(--purple)"></div>4-Phase Rollout</a>
-  <a onclick="guideTo('g-process',this)"><div class="gs-dot" style="background:var(--purple)"></div>10-Step Process</a>
-  <a onclick="guideTo('g-cloud',this)"><div class="gs-dot" style="background:var(--purple)"></div>Cloud Selection</a>
+  <a href="#g-phases" onclick="guideTo('g-phases',this); return false;"><div class="gs-dot" style="background:var(--purple)"></div>4-Phase Rollout</a>
+  <a href="#g-process" onclick="guideTo('g-process',this); return false;"><div class="gs-dot" style="background:var(--purple)"></div>10-Step Process</a>
+  <a href="#g-cloud" onclick="guideTo('g-cloud',this); return false;"><div class="gs-dot" style="background:var(--purple)"></div>Cloud Selection</a>
   <div class="gs-label">Maintenance</div>
-  <a onclick="guideTo('g-update',this)"><div class="gs-dot" style="background:var(--pink)"></div>Update Workflow</a>
-  <a onclick="guideTo('g-trouble',this)"><div class="gs-dot" style="background:var(--pink)"></div>Troubleshooting</a>
+  <a href="#g-update" onclick="guideTo('g-update',this); return false;"><div class="gs-dot" style="background:var(--pink)"></div>Update Workflow</a>
+  <a href="#g-trouble" onclick="guideTo('g-trouble',this); return false;"><div class="gs-dot" style="background:var(--pink)"></div>Troubleshooting</a>
 </nav>
 
 <!-- Main content -->
@@ -2483,7 +2490,7 @@ svg{height:auto}
   </div>
   <div role="tabpanel" class="mpanel" id="prereq-1">
     <ul class="chk">
-      <li>Vercel account at vercel.com (free plan works)</li>
+      <li>Vercel account at <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">vercel.com</a> (free plan works)</li>
       <li>GitHub/GitLab/Bitbucket account (for repository import method)</li>
       <li>OR the deployment files zipped and ready for drag-and-drop</li>
     </ul>
@@ -2533,14 +2540,14 @@ svg{height:auto}
   <div role="tabpanel" class="mpanel active" id="dash-0">
     <ol class="steps">
       <li><h3>Push to GitHub</h3><p>Create a new GitHub repo and push <code>index.html</code> and <code>vercel.json</code> to the main branch.</p></li>
-      <li><h3>Import at vercel.com/new</h3><p>Go to <strong>vercel.com/new</strong>, click <em>Import Git Repository</em>, and select your repo.</p></li>
+      <li><h3>Import at <a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">vercel.com/new</a></h3><p>Go to <strong>vercel.com/new</strong>, click <em>Import Git Repository</em>, and select your repo.</p></li>
       <li><h3>Configure project settings</h3><p>Framework Preset: <strong>Other</strong>. Build Command: <em>leave blank</em>. Output Directory: <code>.</code> (a single dot). Leave all other settings as default.</p></li>
       <li><h3>Deploy</h3><p>Click Deploy. Vercel builds and deploys to a <code>.vercel.app</code> domain in approximately 15 seconds.</p></li>
     </ol>
   </div>
   <div role="tabpanel" class="mpanel" id="dash-1">
     <ol class="steps">
-      <li><h3>Go to vercel.com/new</h3><p>Log in to your Vercel dashboard and navigate to the new project page.</p></li>
+      <li><h3>Go to <a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">vercel.com/new</a></h3><p>Log in to your Vercel dashboard and navigate to the new project page.</p></li>
       <li><h3>Drag the folder</h3><p>Drag your project folder (containing <code>index.html</code> and <code>vercel.json</code>) directly onto the Vercel dashboard upload area.</p></li>
       <li><h3>Deploy instantly</h3><p>Vercel processes the upload and deploys to a <code>.vercel.app</code> URL automatically. No configuration needed.</p></li>
     </ol>
@@ -2626,7 +2633,7 @@ svg{height:auto}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}</code></pre>
 
-  <div class="alert aa"><div class="alert-icon">⚠</div><div>Add these three secrets to your GitHub repository: <code>VERCEL_TOKEN</code> (from vercel.com/account/tokens), <code>VERCEL_ORG_ID</code>, and <code>VERCEL_PROJECT_ID</code> (both from <code>.vercel/project.json</code> after first CLI deploy).</div></div>
+  <div class="alert aa"><div class="alert-icon">⚠</div><div>Add these three secrets to your GitHub repository: <code>VERCEL_TOKEN</code> (from <a href="https://vercel.com/account/tokens" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">vercel.com/account/tokens</a>), <code>VERCEL_ORG_ID</code>, and <code>VERCEL_PROJECT_ID</code> (both from <code>.vercel/project.json</code> after first CLI deploy).</div></div>
 </div>
 
 <!-- G7: Custom Domain -->
@@ -2826,7 +2833,7 @@ svg{height:auto}
 <!-- FOOTER                                                                 -->
 <!-- ══════════════════════════════════════════════════════════════════════ -->
 <footer>
-  <div class="footer-l">SOVEREIGNIX™ ULTRA &nbsp;·&nbsp; TILAVERSE INC. &nbsp;·&nbsp; ABUJA, NIGERIA &nbsp;·&nbsp; v2.0 · 2026 &nbsp;·&nbsp; ALL RIGHTS RESERVED</div>
+  <div class="footer-l"><a href="./index.html" aria-label="SOVEREIGNIX Ultra home">SOVEREIGNIX™ ULTRA</a> &nbsp;·&nbsp; TILAVERSE INC. &nbsp;·&nbsp; ABUJA, NIGERIA &nbsp;·&nbsp; v2.0 · 2026 &nbsp;·&nbsp; ALL RIGHTS RESERVED</div>
   <div class="footer-r">CONFIDENTIAL — NOT FOR DISTRIBUTION WITHOUT WRITTEN AUTHORISATION FROM TILAVERSE INC.</div>
 </footer>
 
