@@ -1,8 +1,14 @@
 {
   "version": 2,
   "name": "sovereignix-ultra",
-  "builds": [{ "src": "index.html", "use": "@vercel/static" }],
-  "routes": [{ "src": "/(.*)", "dest": "/index.html" }],
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "logo/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
   "headers": [{
     "source": "/(.*)",
     "headers": [
