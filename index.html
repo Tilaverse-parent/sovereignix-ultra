@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>SOVEREIGNIX™ Ultra — AI National Health Infrastructure Platform</title>
 <meta name="description" content="SOVEREIGNIX™ Ultra by Tilaverse Inc. — The World's First Sovereign AI National Health Infrastructure Platform. 7 layers, 62 AI systems, 195 nations.">
+<link rel="icon" type="image/png" href="./logo/sovereignix-emblem.png">
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
@@ -45,7 +46,8 @@ body{background:var(--bg0);color:var(--text1);font-family:var(--fb);font-size:14
 .hdr{position:sticky;top:0;z-index:500;background:rgba(2,12,30,0.95);backdrop-filter:blur(24px) saturate(160%);
   border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;gap:0;height:60px}
 .logo-wrap{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-right:18px}
-.logo-home{display:inline-flex;align-items:center;color:inherit;text-decoration:none;border-radius:4px}
+.logo-home{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;border-radius:4px}
+.logo-emblem{display:block;width:42px;height:30px;object-fit:contain;flex-shrink:0;border-radius:4px}
 .logo-home:hover .logo{color:var(--teal)}
 .logo-home:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 .logo{font-family:var(--fh);font-weight:800;font-size:16px;letter-spacing:.09em;color:var(--text0);white-space:nowrap}
@@ -399,8 +401,9 @@ pre code{display:block;font-family:var(--fm);font-size:12px;color:var(--text1);l
 footer{background:var(--bg1);border-top:1px solid var(--border);padding:20px 36px;
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .footer-l{font-family:var(--fm);font-size:10px;color:var(--text3);letter-spacing:.05em}
-.footer-l a{color:inherit;text-decoration:none}
+.footer-l a{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;vertical-align:middle}
 .footer-l a:hover{color:var(--teal);text-decoration:underline}
+.footer-emblem{width:32px;height:22px;object-fit:contain;border-radius:3px}
 .footer-r{font-family:var(--fm);font-size:9px;color:var(--text4)}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -478,6 +481,7 @@ svg{height:auto}
 <div class="hdr">
   <div class="logo-wrap">
     <a class="logo-home" href="./index.html" aria-label="SOVEREIGNIX Ultra home">
+      <img class="logo-emblem" src="./logo/sovereignix-emblem.png" alt="">
       <span class="logo">SOVEREIGNIX<sup>™</sup>&nbsp;<em>ULTRA</em></span>
     </a>
     <div class="conf"><div class="conf-dot"></div>TILAVERSE CONFIDENTIAL</div>
@@ -2833,7 +2837,7 @@ svg{height:auto}
 <!-- FOOTER                                                                 -->
 <!-- ══════════════════════════════════════════════════════════════════════ -->
 <footer>
-  <div class="footer-l"><a href="./index.html" aria-label="SOVEREIGNIX Ultra home">SOVEREIGNIX™ ULTRA</a> &nbsp;·&nbsp; TILAVERSE INC. &nbsp;·&nbsp; ABUJA, NIGERIA &nbsp;·&nbsp; v2.0 · 2026 &nbsp;·&nbsp; ALL RIGHTS RESERVED</div>
+  <div class="footer-l"><a href="./index.html" aria-label="SOVEREIGNIX Ultra home"><img class="footer-emblem" src="./logo/sovereignix-emblem.png" alt="">SOVEREIGNIX™ ULTRA</a> &nbsp;·&nbsp; TILAVERSE INC. &nbsp;·&nbsp; ABUJA, NIGERIA &nbsp;·&nbsp; v2.0 · 2026 &nbsp;·&nbsp; ALL RIGHTS RESERVED</div>
   <div class="footer-r">CONFIDENTIAL — NOT FOR DISTRIBUTION WITHOUT WRITTEN AUTHORISATION FROM TILAVERSE INC.</div>
 </footer>
 
